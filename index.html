@@ -200,6 +200,7 @@ footer a:hover{text-decoration:underline}
       fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } })
         .then(function (r) { return r.json(); })
         .then(function (d) {
+          if (d.status === 'quarantined' && d.url) { location.href = d.url; return; } // Kit bot check: visitor confirms on Kit's page
           if (d.status !== 'success') throw d;
           f.reset();
           msg.textContent = "You're on the list! Check your inbox, we just sent you a note.";
